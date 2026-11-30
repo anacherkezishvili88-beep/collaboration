@@ -1,6 +1,6 @@
 # Exquisite Corpse
 
-An online version of the surrealist drawing game _exquisite corpse_ for two players. Both players start with the same dashed outline of a human body. Player 1 places a **face**, player 2 places a **body**, and player 1 finishes with the **legs**. You can watch your partner's cursor and see where they drag their piece, but their piece shows up only as a blank white "?" block. Nobody sees the whole person until all three parts are placed, and then it's revealed to both players at the same time.
+An online version of the surrealist drawing game _exquisite corpse_ for two players. Both players start with the same dashed outline of a human body. Player 1 places a **face**, player 2 places a **body**, and player 1 finishes with the **legs**. You can watch your partner's cursor and see where they drag their piece, but their piece shows up only as a blank paper scrap with a "?" taped over the spot. Nobody sees the whole person until all three parts are placed, and then it's revealed to both players at the same time.
 
 ## How it Works
 
@@ -47,6 +47,7 @@ source/
       Board.jsx             The shared SVG board with the body trace and pieces
       Picker.jsx            Choosing, resizing, and placing your piece
       Lobby.jsx             Start or join a game
+      RansomTitle.jsx       The cut-out letter title
       StatusBar.jsx         Shows the three steps and whose turn it is
     public/images/
       faces/face-1.jpg ... face-8.jpg
@@ -90,5 +91,6 @@ To test with two players locally, open the client in two browser windows and use
 - The project structure, server setup, and Render deployment follow the class [assignment-4-template](https://github.com/PUDT3101C-Fall2026/assignment-4-template) and [server-demo](https://github.com/PUDT3101C-Fall2026/server-demo) repositories.
 - **Claude (Anthropic)** helped write the code for this project, including the room and turn logic on the server, the React components, the SVG board and dragging, and the styling. I gave it the assignment, the class repositories, and my images. Example prompt:
   > "make me a website that will be like an online exquisite corpse game where the users will be able to play exquisite corpse with each other. first it'll be one's turn to choose head then the others to choose body and then the first one's again to choose the legs ... the other person sees that somebody moved an item but it's like a whiteish block that doesn't get revealed till the end for both of them. i want there to be a trace of a human body in the beginning"
+- Fonts from [Google Fonts](https://fonts.google.com/): Karla, Abril Fatface, Anton, Special Elite, and Bodoni Moda.
 - [MDN Web Docs](https://developer.mozilla.org/) for SVG and pointer events.
 - The face, body, and leg pictures are images I collected and cropped for this collage project.

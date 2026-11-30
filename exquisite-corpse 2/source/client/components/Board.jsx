@@ -202,8 +202,11 @@ function MysteryBlock({ part, x, y, scale, className, swaps }) {
       {/* The key changes every time the partner swaps pictures,
           which restarts the wiggle animation */}
       <g key={swaps ?? 0} className="wiggle">
-        <rect x={-width / 2} y={-height / 2} width={width} height={height} rx="10" />
-        <text y="14">?</text>
+        <rect className="scrap" x={-width / 2} y={-height / 2} width={width} height={height} />
+        <text y="16">?</text>
+        {/* Two strips of masking tape holding the paper down */}
+        <rect className="tape" x={-width / 2 - 12} y={-height / 2 - 6} width="48" height="16" transform={`rotate(-30 ${-width / 2 + 12} ${-height / 2 + 2})`} />
+        <rect className="tape" x={width / 2 - 36} y={height / 2 - 10} width="48" height="16" transform={`rotate(-30 ${width / 2 - 12} ${height / 2 - 2})`} />
       </g>
     </g>
   );

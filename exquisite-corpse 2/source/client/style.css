@@ -1,0 +1,481 @@
+/* Colors: a green cutting mat, white paper, masking tape, and one color per player */
+:root {
+  --mat: #2f5d46;
+  --mat-line: rgb(255 255 255 / 0.07);
+  --mat-line-strong: rgb(255 255 255 / 0.14);
+  --paper: #fdfdfb;
+  --ink: #222;
+  --pencil: #8b8b86;
+  --tape: rgb(232 220 178 / 0.85);
+  --player-1: #d6337f;
+  --player-2: #2747c9;
+}
+
+/* Each player sees themselves in their color and their partner in the other */
+.player-1 {
+  --you: var(--player-1);
+  --partner: var(--player-2);
+}
+
+.player-2 {
+  --you: var(--player-2);
+  --partner: var(--player-1);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: Karla, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+
+  /* The cutting mat: small grid lines every 24px, bigger ones every 120px */
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(var(--mat-line-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line-strong) 1px, transparent 1px),
+    linear-gradient(var(--mat-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  padding: 9px 16px;
+  border: solid 2px var(--ink);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: #eeeee8;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+button.primary {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+
+  &:hover:not(:disabled) {
+    background: var(--you, var(--ink));
+    border-color: var(--you, var(--ink));
+  }
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: solid 3px var(--you, var(--player-2));
+  outline-offset: 2px;
+}
+
+input {
+  padding: 9px;
+  border: solid 2px var(--ink);
+  border-radius: 2px;
+  background: white;
+}
+
+.layout {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+
+  .connection {
+    margin: 0;
+    color: rgb(255 255 255 / 0.75);
+    font-size: 0.85em;
+  }
+
+  .connection.connected::before {
+    content: "●";
+    margin-right: 6px;
+    color: #9be3a8;
+  }
+}
+
+/* The title, cut out of five different "magazines" */
+.ransom-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  font-weight: normal;
+  line-height: 1;
+
+  .ransom-word {
+    display: flex;
+    gap: 3px;
+  }
+
+  .cut {
+    display: inline-block;
+    padding: 4px 6px 2px;
+    box-shadow: 1px 2px 0 rgb(0 0 0 / 0.3);
+  }
+
+  .cut-0 {
+    font-family: "Abril Fatface", serif;
+    font-size: 44px;
+    background: var(--paper);
+    transform: rotate(-4deg);
+  }
+
+  .cut-1 {
+    font-family: Anton, sans-serif;
+    font-size: 38px;
+    background: #f2c230;
+    transform: rotate(3deg) translateY(3px);
+  }
+
+  .cut-2 {
+    font-family: "Special Elite", monospace;
+    font-size: 36px;
+    background: #e8e4da;
+    transform: rotate(-2deg) translateY(-2px);
+  }
+
+  .cut-3 {
+    font-family: "Bodoni Moda", serif;
+    font-weight: 700;
+    font-size: 42px;
+    color: var(--paper);
+    background: var(--ink);
+    transform: rotate(5deg);
+  }
+
+  .cut-4 {
+    font-family: Anton, sans-serif;
+    font-size: 40px;
+    color: var(--paper);
+    background: var(--player-1);
+    transform: rotate(-3deg) translateY(2px);
+  }
+}
+
+main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+/* Paper slips taped to the mat */
+.panel {
+  position: relative;
+  flex: 1;
+  min-width: 260px;
+  max-width: 520px;
+  padding: 22px 24px 26px;
+  background: var(--paper);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.25);
+  transform: rotate(0.6deg);
+
+  /* A strip of masking tape across the top */
+  &::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: calc(50% - 50px);
+    width: 100px;
+    height: 24px;
+    background: var(--tape);
+    transform: rotate(-2deg);
+  }
+
+  h2 {
+    font-family: "Abril Fatface", serif;
+    font-weight: normal;
+    font-size: 1.45em;
+    line-height: 1.15;
+    margin: 18px 0 6px;
+  }
+
+  p {
+    max-width: 60ch;
+  }
+}
+
+.lobby {
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transform: rotate(-0.8deg);
+
+  p {
+    margin: 0;
+  }
+
+  form {
+    display: flex;
+    gap: 8px;
+
+    input {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}
+
+.room {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+
+  .you-badge {
+    padding: 1px 8px;
+    background: var(--you);
+    color: white;
+    font-size: 0.85em;
+    font-weight: 700;
+  }
+}
+
+.notice {
+  padding: 8px 12px;
+  border-left: solid 4px var(--partner);
+  background: #f1f0ea;
+}
+
+.waiting {
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+  }
+}
+
+/* The three steps: face, body, legs */
+.status-bar {
+  display: flex;
+  gap: 6px;
+  padding: 0;
+  margin: 18px 0 0;
+  list-style: none;
+
+  .step {
+    flex: 1;
+    padding: 6px 10px;
+    border: dashed 2px var(--pencil);
+    color: var(--pencil);
+
+    span {
+      display: block;
+      font-size: 0.8em;
+    }
+  }
+
+  .step.current {
+    border: solid 2px var(--ink);
+    color: var(--ink);
+  }
+
+  .step.done {
+    border: solid 2px var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+/* The pictures to choose from, like little clippings */
+.picker {
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .choice {
+    padding: 3px;
+    aspect-ratio: 1;
+    border: none;
+    background: white;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    &:nth-child(3n + 1) {
+      transform: rotate(-2deg);
+    }
+
+    &:nth-child(3n + 2) {
+      transform: rotate(1.5deg);
+    }
+  }
+
+  .choice.selected {
+    outline: solid 4px var(--you);
+    outline-offset: 0;
+    transform: rotate(0deg) scale(1.06);
+  }
+
+  .size {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+
+    input {
+      flex: 1;
+      border: none;
+      padding: 0;
+      accent-color: var(--you);
+    }
+  }
+}
+
+/* The shared SVG board: a sheet of paper */
+.board {
+  width: 100%;
+  max-width: 420px;
+  background: var(--paper);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
+  touch-action: none;
+  user-select: none;
+
+  .trace {
+    fill: none;
+    stroke: var(--pencil);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 5;
+  }
+
+  .zone-label {
+    fill: var(--pencil);
+    font-size: 13px;
+    text-anchor: end;
+  }
+
+  .zone-label.current {
+    fill: var(--ink);
+    font-weight: bold;
+  }
+
+  /* multiply makes the white backgrounds of the pictures blend into the paper */
+  .piece image {
+    mix-blend-mode: multiply;
+  }
+
+  .piece.active {
+    cursor: grab;
+
+    .outline {
+      fill: none;
+      stroke: var(--you);
+      stroke-width: 3;
+      stroke-dasharray: 8 5;
+    }
+  }
+
+  .piece.revealed {
+    animation: reveal 0.9s ease-out;
+  }
+
+  /* The scraps of paper that hide the partner's pieces */
+  .mystery {
+    .scrap {
+      fill: #f4f3ee;
+      stroke: var(--partner);
+      stroke-width: 2;
+      filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
+    }
+
+    .tape {
+      fill: var(--tape);
+    }
+
+    text {
+      fill: var(--partner);
+      font-family: "Abril Fatface", serif;
+      font-size: 48px;
+      text-anchor: middle;
+    }
+  }
+
+  .mystery.moving .scrap {
+    stroke-width: 3;
+    stroke-dasharray: 8 5;
+  }
+
+  .wiggle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wiggle 0.4s ease-in-out;
+  }
+
+  .partner-cursor {
+    pointer-events: none;
+
+    circle {
+      fill: var(--partner);
+      opacity: 0.85;
+    }
+
+    text {
+      fill: var(--partner);
+      font-size: 12px;
+      font-weight: bold;
+    }
+  }
+}
+
+@keyframes wiggle {
+  25% {
+    transform: rotate(-4deg);
+  }
+
+  75% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Turn off the wiggle and fade for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .board .wiggle,
+  .board .piece.revealed {
+    animation: none;
+  }
+}

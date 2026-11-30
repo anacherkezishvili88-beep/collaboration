@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import Board from "./components/Board.jsx";
 import Lobby from "./components/Lobby.jsx";
 import Picker from "./components/Picker.jsx";
+import RansomTitle from "./components/RansomTitle.jsx";
 import StatusBar from "./components/StatusBar.jsx";
 import { parts } from "./pieces.js";
 import { clamp, getRoomFromURL, setRoomInURL } from "./utils.js";
@@ -51,7 +52,7 @@ function App() {
   // The piece we're moving on our turn: { choice, x, y, scale }
   let [activePiece, setActivePiece] = useState(null);
 
-  // The hidden piece our partner is moving on their turn
+  // The hidden piece (paper scrap) our partner is moving on their turn
   let [partnerActive, setPartnerActive] = useState(null);
 
   // Our partner's cursor position on the board
@@ -218,7 +219,7 @@ function App() {
   return (
     <div className={`layout player-${player ?? 1}`}>
       <header>
-        <h1>Exquisite Corpse</h1>
+        <RansomTitle text="Exquisite Corpse" />
         <p className={`connection ${state}`}>
           Server is {state}.
           {state === "connecting" && " (The free server can take up to a minute to wake up.)"}
@@ -274,7 +275,7 @@ function App() {
               <div className="watching">
                 <h2>Your partner is picking the {parts[turn.part].label.toLowerCase()}</h2>
                 <p>
-                  Watch the white block. You can see where they put it, but not what it is,
+                  Watch the paper scrap. You can see where they put it, but not what it is,
                   until the end.
                 </p>
               </div>
