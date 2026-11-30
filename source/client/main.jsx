@@ -17,7 +17,7 @@ if (import.meta.env.DEV) {
   serverURL = "ws://127.0.0.1:3000/";
 } else {
   // REPLACE THIS WITH THE URL YOU GET FROM RENDER (with wss:// instead of https://)
-  serverURL = "wss://YOUR-RENDER-APP.onrender.com/";
+  serverURL = "wss://collaboration-1.onrender.com/";
 }
 
 let root = createRoot(document.getElementById("app"));
